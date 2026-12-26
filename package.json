@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-belt",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "python3 -m http.server 4180", "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.62.0" }
+}

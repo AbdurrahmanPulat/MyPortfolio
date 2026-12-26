@@ -1,343 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <title>portfolio</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="bootstrap.css.minn.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css">
-    <link rel="stylesheet" href="style.css">
-    <script src="comment.js"></script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdurrahman Polat, QA Automation Engineer</title>
+<meta name="description" content="QA Automation Engineer, close to four years across mobile, web and backend testing. Playwright, Appium, Python, SQL.">
+<meta property="og:title" content="Abdurrahman Polat, QA Automation Engineer">
+<meta property="og:description" content="Close to four years across mobile, web and backend testing. Playwright, Appium, Python, SQL.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://abdurrahmanpulat.github.io/MyPortfolio/">
+<meta property="og:image" content="https://abdurrahmanpulat.github.io/MyPortfolio/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9e6dd">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e5a4b'/><path d='M8 17l5 5 11-12' stroke='%23f3f6f4' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
-
-<body data-spy="scroll" data-target="#navbarResponsive">
-
-
-
-    <div id="home">
-        <!---------------------------------------------home start----------------------------------------->
-        <nav class="navbar navbar-expand-md navbar navbar-dark bg-dark fixed-top">
-            <div class="container-fluid">
-
-
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav mx-auto">
-                        <li class="nav-item">
-                            <a class="nav-link " aria-current="page" href="#home">HOME</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#About">ABOUT</a>
-
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#Services">SERVICES </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#Comment">COMMENT</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#Contact">CONTACT</a>
-                        </li>
-
-                    </ul>
-
-                </div>
-            </div>
-        </nav>
-
-
-
-        <!---------------------------------------------home end----------------------------------------->
-        <!---------------------------------------------backgraund start----------------------------------------->
-        <div class="background">
-            <img src="service1.jpg" class="img-fluid">
-        </div>
-        <div class="heading-content text-center">
-            <h5>Hello,I'm</h5>
-            <H1>Abdurrahman</H1>
-            <p>welcome my world</p>
-
-        </div>
-
-
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header><div class="lang" role="group" aria-label="Language / Dil"><button type="button" lang="en" aria-pressed="true">English</button><button type="button" lang="tr" aria-pressed="false">Türkçe</button></div></header>
+<main>
+  <section class="hero" data-stop="0">
+    <h1>Abdurrahman <span>Polat</span></h1>
+    <div class="intro">
+      <p class="role" data-t="t1">QA Automation Engineer</p>
+      <p class="lead" data-t="t2">Close to four years across mobile, web and backend. At Hiwell I was the only QA engineer for about a year and a half: more than 100 automated scenarios ran before every release, and the 40 critical ones ran in production three times a day. I test the screen and what sits behind it.</p>
+      <p class="links"><a href="https://www.linkedin.com/in/abdurrahman-polat-519845203/">LinkedIn</a><a href="https://github.com/AbdurrahmanPulat">GitHub</a></p>
     </div>
-
-    <!---------------------------------------------background end----------------------------------------->
-
-
-
-    <!---------------------------------------------About Start----------------------------------------->
-    <div id="About" class="offset container mt-3 mb-5">
-        <div class="post-heading text-center">
-            <h3 class="display-4 font-weight-bold">About Me</h3>
-            <hr class="w-50 mx-auto pb-5">
-        </div>
-        <div class="row">
-            <div class="col-lg-6 col-md-6 col-12 pb-4">
-                <img src="abdurrahman.jfif" class="img-fluid">
-            </div>
-            <div class="col-lg-6 col-md-6 col-12">
-                <h2>Who I Am? </h2>
-                <hr>
-                <p>Hello, My name is Abdurrahman. I am a 4th year software engineering student at Fırat University. I like to create things using my imagination. I work on Frontend, Artificial intelligence and Data Visualization.
-                    <br> I have basic knowledge about D3.js,React,Python,C#, Html5,Css3,Javascript. I have knowledge about software process development models such as Agile (scrum), Waterfall, Spiral. I'm open to learning. I keep improving
-                </p>
-                <button class="about2  mx-auto">
-                    <a href="#">Know More</a>
-                </button>
-
-            </div>
-
-
-
-        </div>
-
+    <div id="run" data-step="3"><p data-t="t55">Order 1048</p><ol><li><span data-t="t56">Screen</span> <b data-t="t57">received</b></li><li><span data-t="t58">Service</span> <b data-t="t59">received</b></li><li class="bad"><span data-t="t60">Data</span> <b data-t="t61">waiting</b></li></ol><button data-t="t62">Run the test again</button></div>
+  </section>
+  <section class="job" data-stop="1">
+    <div class="text">
+      <p class="when" data-t="t6">2026 to now</p>
+      <h2>Tarım Kredi Teknoloji</h2>
+      <p class="scope" data-t="t7">Test automation and testing on two enterprise products the business depends on.</p>
+      <ul>
+        <li data-t="t3"><strong>Set up the test automation infrastructure</strong> for one of the products with Playwright: the project itself, the shared setup and the page code that later tests build on.</li>
+        <li data-t="t4"><strong>Work on the testing of both products</strong>, with automation and by hand.</li>
+        <li data-t="t5"><strong>Follow the work in Jira</strong>, from the first report until the fix has been checked.</li>
+      </ul>
+      <h3 data-t="t8">The hard part</h3>
+      <p data-t="t9">Enterprise software collects years of business rules. The same screen behaves differently depending on the user’s role, the state of the record and the step the process is at. Covering every combination isn’t realistic, so the work is mostly about picking the ones that matter.</p>
+      <p class="tools" data-t="t10"><strong>Tools</strong> Playwright, Jira</p>
     </div>
-    <!---------------------------------------------about end----------------------------------------->
-
-    <!---------------------------------------------services Start----------------------------------------->
-    <div id="Services" class="offset container mt-3 pb-5">
-        <div class="post-heading text-center">
-            <h3 class="display-4 font-weight-bold">My Services</h3>
-            <hr class="w-50 mx-auto pb-5">
-        </div>
-
-        <div class="row">
-            <div class="col-lg-4 col-md-6 col-12 pb-5">
-                <div class="card">
-                    <img src="service5.jpg" class="Card image cap " alt=" ">
-                    <div class="card-body ">
-                        <h5 class="card-title ">Music Course Registration Site</h5>
-                        <p class="card-text ">Web Site Created To Enroll Students For Music Courses.<br> <br></p>
-                        <a href="https://github.com/AbdurrahmanPulat/m-zik-kursu-kay-t-sitesi " class="btn btn-dark ">Live preview</a>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="col-lg-4 col-md-6 col-12 pb-5">
-                <div class="card">
-                    <img src="service2.jpg" class="Card image cap " alt=" ">
-                    <div class="card-body ">
-                        <h5 class="card-title ">Covıd-19 World Bubble Map</h5>
-                        <p class="card-text "> Covıd-19 world Map Created By World Health Organızatıon Data. <br> <br> </p>
-                        <a href="# " class="btn btn-dark ">Live preview</a>
-                    </div>
-                </div>
-            </div>
-
-
-
-            <div class="col-lg-4 col-md-6 col-12 pb-5">
-                <div class="card">
-                    <img src="service7.jpg" class="Card image cap " alt=" ">
-                    <div class="card-body ">
-                        <h5 class="card-title ">Sentiment Analysis</h5>
-                        <p class="card-text "> Sentiment Analysis With IMDB Data Created With The Help Of Artificial İntelligence</p>
-                        <a href="# " class="btn btn-dark ">Live preview</a>
-                    </div>
-                </div>
-            </div>
-
-
-            <button class="about2 mx-auto">
-                <a href="#">Know More</a>
-            </button>
-
-        </div>
-
-
+  </section>
+  <section class="job" data-stop="2">
+    <div class="text">
+      <p class="when" data-t="t18">2024 to 2026</p>
+      <h2>Hiwell</h2>
+      <p class="scope" data-t="t19">The only QA engineer for about a year and a half, responsible for the whole test process. Backend, web portal, admin panel, Android and iOS, by hand and with automation.</p>
+      <ul>
+        <li data-t="t11"><strong>Automated the mobile app end to end</strong> with Appium and Python: more than 100 scenarios, following the path a person takes through the app instead of checking screens one by one.</li>
+        <li data-t="t12"><strong>Ran the full regression before every production release.</strong> All of the 100+ scenarios had to run before a version went live.</li>
+        <li data-t="t13"><strong>Checked 40 critical scenarios in production, three times a day.</strong> A test environment can be healthy while production is not, and the aim was to catch problems before users did.</li>
+        <li data-t="t14"><strong>Managed the whole test process</strong> and tracked it in ClickUp: deciding what gets tested for a release, in what order, and what risk is left when it ships.</li>
+        <li data-t="t15"><strong>Tested one product across five surfaces.</strong> A change made in the admin panel has to arrive correctly in the portal, on Android and on iOS, so they need to be tested together.</li>
+        <li data-t="t16"><strong>Tested the backend directly</strong>, so a problem could be placed in the service or in the app before it reached a developer.</li>
+        <li data-t="t17"><strong>Started load testing with k6.</strong> The aim of the first tests: put a number on how much traffic a service takes before it slows down.</li>
+      </ul>
+      <h3 data-t="t20">The hard part</h3>
+      <p data-t="t21">Tests against production have to be few and dependable. They run against a live system, so they have to clean up after themselves, and if they fail without a reason people stop looking at them. That is why choosing which flows deserve a daily run takes more thought than automating them.</p>
+      <p class="tools" data-t="t22"><strong>Tools</strong> Appium, Python, k6, ClickUp</p>
     </div>
-    <!---------------------------------------------services end----------------------------------------->
-
-    <!-----------------------------------------comment start----------------------------------------->
-    <div id="Comment" class="container p-3 offset w-50 mx-auto mt-5 mb-5  ">
-
-        <h1 class="app-title" id="header">Comment</h1>
-        <div class="card">
-            <div class="card-header">
-                New Comment
-            </div>
-            <div class="card-body">
-                <form id="addTaskForm">
-                    <div class="input-group mb-3">
-                        <input id="txtTaskName" name="taskName" type="text" class="form-control" placeh older="Type a new task" aria-describedby="btnAddNewTask">
-                        <div class="input-group-append">
-                            <button class="btn btn-primary" type="submit" id="btnAddNewTask">
-                                <i class="fas fa-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-        <div class="card mt-3">
-            <div class="card-header">
-                Comment List
-                <a id="btnDeleteAll" href="#" class="btn btn-outline-danger btn-sm delete-all float-right">
-                    Delete All
-                </a>
-            </div>
-
-            <ul id="task-list" class="list-group">
-
-            </ul>
-
-        </div>
+  </section>
+  <section class="job" data-stop="3">
+    <div class="text">
+      <p class="when" data-t="t28">2023 to 2024</p>
+      <h2>Marti Technologies</h2>
+      <p class="scope" data-t="t29">Three products at once: micromobility, call center and ride-hailing. Manual testing, automation, backend and database.</p>
+      <ul>
+        <li data-t="t23"><strong>Automated the call center product end to end</strong> with Katalon Studio.</li>
+        <li data-t="t24"><strong>Laid the foundation of the driver app’s automation</strong> for ride-hailing, the structure the later tests would be written on.</li>
+        <li data-t="t25"><strong>Tested the services behind the apps.</strong> When a screen shows the wrong thing, the service call tells whether the problem is in the app or behind it.</li>
+        <li data-t="t26"><strong>Verified results in the database with SQL</strong>, to make sure what the screen reported was what had been saved.</li>
+        <li data-t="t27"><strong>Tested manually across all three products</strong>, where the user may be a rider in the street, a driver at work or an agent on a call.</li>
+      </ul>
+      <h3 data-t="t30">The hard part</h3>
+      <p data-t="t31">These products are used on the move. Location drifts, the battery runs down and the connection drops in the middle of a trip. The app and the server can end up with different information about the same ride, so the tests have to cover those moments too.</p>
+      <p class="tools" data-t="t32"><strong>Tools</strong> Katalon Studio, SQL, API testing, Jira</p>
     </div>
-    <!-----------------------------------------comment end----------------------------------------->
-
-
-
-    <!---------------------------------------------contact Start----------------------------------------->
-
-
-    <div id="Contact" class="offset container w-50 mx-auto mt-5 mb-5 ">
-        <div class="post-heading text-center">
-            <h3 class="display-4 font-weight-bold">Contact Me</h3>
-            <hr class="w-50 mx-auto pb-5">
-        </div>
-        <form action="abdurrahmanpulat9@gmail.com" method="POST" >
-            <div class="input-group">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">First and last name</span>
-                </div>
-                <input type="text" aria-label="First name" class="form-control">
-                <input type="text" aria-label="Last name" class="form-control">
-            </div>
-            <div class="form-group">
-                <label for="email">Email address:</label>
-                <input type="email" name="_replyto" class="form-control"required>
-            </div>
-            <div class="form-group">
-                <label for="email">Your Message:</label>
-                <textarea name="message"  class="form-control"required></textarea>
-            </div>
-
-
-            <button type="submit" class="btn btn-dark">Submit</button>
-        </form>
+  </section>
+  <section class="job" data-stop="4">
+    <div class="text">
+      <p class="when" data-t="t37">2022</p>
+      <h2>Orion Innovation</h2>
+      <p class="scope" data-t="t38">Test automation for the project I worked on. Where I started in QA.</p>
+      <ul>
+        <li data-t="t33"><strong>Wrote the project’s test automation</strong> with Taiko and Gauge.</li>
+        <li data-t="t34"><strong>Worked with specs people can read.</strong> In Gauge a test is written as plain sentences first and code second, so someone who doesn’t program can still tell what is being checked.</li>
+        <li data-t="t35"><strong>Automated the browser without brittle selectors.</strong> Taiko finds things by the text beside them, close to the way a person would.</li>
+        <li data-t="t36"><strong>Carried the habit forward.</strong> The tools changed at every job after this one. I still name a test after what the user is trying to do.</li>
+      </ul>
+      <h3 data-t="t39">The hard part</h3>
+      <p data-t="t40">Readable tests get harder to keep readable as they multiply. Steps that do the same thing in slightly different words pile up. Unless each action has one agreed step, maintenance soon costs more than the tests save.</p>
+      <p class="tools" data-t="t41"><strong>Tools</strong> Taiko, Gauge</p>
     </div>
-    <!---------------------------------------------contact end----------------------------------------->
-
-
-
-    <!---------------------------------------------footer start----------------------------------------->
-    <!-- Footer -->
-    <div class="container-fluid">
-        <footer class="page-footer font-small unique-color-dark">
-
-            <div style="background-color: #78aedb;">
-                <div class="container">
-
-                    <!-- Grid row-->
-                    <div class="row py-4 d-flex align-items-center">
-
-                        <!-- Grid column -->
-                        <div class="col-md-6 col-lg-5 text-center text-md-left mb-4 mb-md-0">
-                            <h6 class="mb-0">Get connected with me on social networks!</h6>
-                        </div>
-                        <!-- Grid column -->
-
-                        <!-- Grid column -->
-                        <div class="col-md-6 col-lg-7 text-center text-md-right">
-
-                          
-                            <!--Linkedin -->
-                            <a class="li-ic">
-                                <a href="https://www.linkedin.com/in/abdurrahman-p%C3%BClat-519845203/" target="_blank"><i class="fab fa-linkedin-in black-text mr-4"> </i></a> 
-                            </a>
-                         
-                            <a class="git-ic">
-                                <a href="https://github.com/AbdurrahmanPulat" target="_blank"> <i class="fab fa-github black-text"> </i></a>
-                            </a>
-                            
-                        </div>
-                        <!-- Grid column -->
-
-                    </div>
-                    <!-- Grid row-->
-
-                </div>
-            </div>
-
-            <!-- Footer Links -->
-            <div class="container text-center text-md-left mt-5">
-
-                <!-- Grid row -->
-                <div class="row mt-3">
-
-
-
-                    <!-- Grid column -->
-                    <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
-
-                        <!-- Links -->
-                        <h6 class="text-uppercase font-weight-bold">Useful links</h6>
-                        <hr class="deep-purple accent-2 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
-                        <p>
-                            <a href="#Home">HOME</a>
-                        </p>
-                        <P>
-                            <a href="#About">ABOUT</a>
-                        </P>
-                        <p>
-                            <a href="#Services">SERVICES</a>
-                        </p>
-                        <p>
-                            <a href="#Contact">CONTACT</a>
-                        </p>
-                        <p>
-                            <a href="#Comment">COMMENT</a>
-                        </p>
-
-                    </div>
-                    <!-- Grid column -->
-
-                    <!-- Grid column -->
-                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-2 mb-5">
-
-                     
-                    </div>
-                    <!-- Grid column -->
-
-                </div>
-                <!-- Grid row -->
-
-            </div>
-            <!-- Footer Links -->
-
-            <!-- Copyright -->
-            <div class="footer-copyright text-center py-3">© 2021 Copyright:
-                <a href=""> abdurrahmanpulat9@gmail.com</a>
-            </div>
-            <!-- Copyright -->
-
-        </footer>
+  </section>
+  <section class="how" data-stop="5">
+    <div class="text">
+      <h2 data-t="t63">How I work</h2>
+      <ul>
+        <li data-t="t42"><strong>I start with the risky parts.</strong> Before writing test cases I work out which flows would do the most damage to the business or the user if they broke, and I order the testing by that.</li>
+        <li data-t="t43"><strong>I automate the checks that repeat.</strong> Stable flows that are checked at every release go into automation. Screens that change often, and anything about how the product feels to use, I test by hand.</li>
+        <li data-t="t44"><strong>I look under the screen.</strong> The interface, the service response and the database record should agree. When they don’t, I find out which layer is wrong and report it there.</li>
+        <li data-t="t45"><strong>A red test gets looked at the same day.</strong> If the product is broken I file a bug. If the test is the problem I fix it or remove it, so that people keep trusting the results.</li>
+        <li data-t="t46"><strong>I write bugs so they can be fixed.</strong> What I did, what I expected, what happened, and the smallest set of steps that shows it.</li>
+      </ul>
     </div>
-    <!-- Footer -->
-
-
-    <!---------------------------------------------footer end----------------------------------------->
-
-
-
-
-
-
-
-    <script src="script.js"></script>
-
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js" integrity="sha384-w1Q4orYjBQndcko6MimVbzY0tgp4pWB4lZ7lr30WKz0vr/aWKhXdBNmNb5D92v7s" crossorigin="anonymous"></script>
+  </section>
+  <section class="cover" data-stop="6">
+    <div class="text">
+      <h2 data-t="t64">What I cover</h2>
+      <dl>
+        <div><dt data-t="t47">Mobile</dt><dd data-t="t48">End-to-end automation on Android and iOS, release testing, scheduled checks in production. <strong>Appium, Python</strong></dd></div>
+        <div><dt data-t="t49">Web</dt><dd data-t="t50">Setting up test automation, portals and admin panels, readable specs. <strong>Playwright, Katalon Studio, Taiko, Gauge</strong></dd></div>
+        <div><dt data-t="t51">Backend and data</dt><dd data-t="t52">Service testing, checking results in the database, first load tests. <strong>API testing, SQL, k6</strong></dd></div>
+        <div><dt data-t="t53">Test management</dt><dd data-t="t54">Release scope, priorities, manual and exploratory testing, bug reports. <strong>Jira, ClickUp, Jenkins</strong></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="end" data-stop="7">
+    <div class="text">
+      <h2 data-t="t65">Order 1048: received, on every layer.</h2>
+      <p data-t="t66">LinkedIn is the easiest way to reach me.</p>
+      <p class="links"><a href="https://www.linkedin.com/in/abdurrahman-polat-519845203/">LinkedIn</a><a href="https://github.com/AbdurrahmanPulat">GitHub</a></p>
+    </div>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
 </body>
-
 </html>
