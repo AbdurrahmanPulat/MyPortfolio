@@ -65,5 +65,10 @@ export default {
  "t63": "Nasıl çalışırım",
  "t64": "Neleri test ederim",
  "t65": "Sipariş 1048: üç katmanda da alındı.",
- "t66": "Bana LinkedIn’den ulaşabilirsiniz."
+ "t66": "Bana LinkedIn’den ulaşabilirsiniz.",
+ "t67": "Şu sıralar denediğim: yapay zekânın yazdığı testler",
+ "t68": "Küçük bir alışveriş sitesine sekiz bilinen hatayı tek tek koydum, Playwright testlerini yapay zekâya yazdırdım. Bütün kuralları verince 16 cevabın 16’sı hatayı yakaladı. Yalnız kısa bir iş tanımı verince 12’si yakaladı. Kaçıran dört cevabın ortak yanı vardı: model doğru soruyu kodun altındaki notta sormuştu.",
+ "t69": "Siteyi, testleri ve bütün cevapları gör",
+ "t70": "Eğitim",
+ "t71": "Fırat Üniversitesi, Yazılım Mühendisliği lisans, 2018 – 2022"
 }

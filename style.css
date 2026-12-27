@@ -34,13 +34,14 @@ h2{font-size:clamp(2.1rem,3.7vw,3.6rem);font-weight:620;font-stretch:108%;line-h
 .when{font-weight:560;color:var(--mark);margin-bottom:.5rem}
 .scope{font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.42;font-weight:460;margin-top:1.1rem;text-wrap:pretty}
 ul{list-style:none;padding:0;margin-top:2rem;display:grid;gap:1.15rem}
-li,dd,.scope~p{color:var(--soft);text-wrap:pretty}
+li,dd,.scope~p,.how h3+p{color:var(--soft);text-wrap:pretty}
 strong{font-weight:620;color:var(--ink)}
 h3{font-size:1.25rem;font-weight:620;margin-top:2.4rem;letter-spacing:-.01em}
 h3+p{margin-top:.45rem}
 .tools{margin-top:1.5rem}.tools strong{margin-right:.6rem}
 dl{margin-top:2rem;display:grid;gap:1.6rem}
 dt{font-size:1.25rem;font-weight:620;letter-spacing:-.01em}dd{margin:.25rem 0 0}dd strong{display:block;margin-top:.2rem}
+.how h3{line-height:1.3}.more{margin-top:1rem}.more a{color:var(--ink);font-weight:620;text-underline-offset:.25em;text-decoration-thickness:1.5px}
 .cover .text{padding-bottom:6svh}
 .end .text{min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center}
 .end .text>p:first-of-type{margin-top:1.2rem;color:var(--soft)}

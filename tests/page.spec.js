@@ -32,6 +32,8 @@ test('profile links go to the right person, at the top and at the end', async ({
     await expect(links).toHaveCount(2)
     for (const l of await links.all()) await expect(l).toHaveAttribute('href', href)
   }
+  const tried = page.getByRole('link', { name: 'See the shop, the tests and every answer' })
+  await expect(tried).toHaveAttribute('href', 'https://github.com/AbdurrahmanPulat/what-the-tests-missed')
 })
 
 test('the 3D scene keeps up with the text', async ({ scene }) => {
