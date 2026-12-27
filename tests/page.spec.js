@@ -104,6 +104,26 @@ test('nothing scrolls sideways and the text never runs under the phone', async (
   }
 })
 
+test('on a phone the closing words and buttons stay clear of the phone', async ({ page, scene }) => {
+  for (const lang of ['English', 'Türkçe']) for (const [width, height] of [[360, 640], [360, 780], [390, 844], [430, 932]]) {
+    await page.setViewportSize({ width, height })
+    await page.getByRole('button', { name: lang }).click()
+    for (const up of [0, 120, 240]) {
+      const seen = await page.evaluate(async (up) => {
+        scrollTo(0, document.documentElement.scrollHeight - innerHeight - up)
+        await new Promise((r) => setTimeout(r, 100))
+        window.__scene.settle()
+        await new Promise((r) => setTimeout(r, 300))
+        const phone = window.__scene.phone(), range = document.createRange()
+        const meet = ['.end h2', '.end h2 + p', '.end .links'].filter((n) => { range.selectNodeContents(document.querySelector(n)); const a = range.getBoundingClientRect(); return a.left < phone.right && phone.left < a.right && a.top < phone.bottom && phone.top < a.bottom })
+        return { meet, phoneShows: innerHeight - phone.top }
+      }, up)
+      expect.soft(seen.meet, `${lang} ${width} x ${height}, ${up}px above the end`).toEqual([])
+      if (!up) expect.soft(seen.phoneShows, `${lang} ${width} x ${height}`).toBeGreaterThan(height * .2)
+    }
+  }
+})
+
 test.describe('reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
   test('the scene changes without travelling', async ({ page, scene }) => {

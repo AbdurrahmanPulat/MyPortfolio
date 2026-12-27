@@ -176,12 +176,12 @@ const OFF = [11, 0, 1], POSE = [
 // the colour of the page at each stop, see style.css
 const MOOD = ['cream', 'sage', 'pine', 'butter', 'sage', 'cream', 'butter', 'pine']
 const lerp = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * (3 - 2 * k), clamp = (v) => Math.min(1, Math.max(0, v))
-const secs = [...document.querySelectorAll('[data-stop]')]; let tops = [], below = 0
+const secs = [...document.querySelectorAll('[data-stop]')]; let tops = [], below = 0, closing = 0 // closing: where the closing buttons end on the page
 let dirty = false; redraw.push(() => { dirty = true })
 let dots = 0, w = 0, h = 0, small = false, step = 0, mx = 0, my = 0, px = 0, py = 0, clock = 0, at = 0, ran = calm ? 9 : -1.5, spin = 0, held = null, frames = 0, slow = 0, still = 0, sharp = false, last = performance.now(), since = last
-function measure() { tops = secs.map((s) => s.offsetTop); below = $('run').getBoundingClientRect().bottom + scrollY; dirty = true }
+function measure() { tops = secs.map((s) => s.offsetTop); below = $('run').getBoundingClientRect().bottom + scrollY; closing = document.querySelector('.end .links').getBoundingClientRect().bottom + scrollY; dirty = true }
 function size() { w = innerWidth; h = innerHeight; small = w <= 760; renderer.setPixelRatio(LIGHT ? .2 : Math.min(devicePixelRatio, [2, 1.4, 1, .6][sharp ? 0 : step])); renderer.setSize(w, h, false); cam.aspect = w / h; measure() }
-addEventListener('resize', () => { dirty = true; size() }); size(); { const o = new ResizeObserver(measure); for (const s of ['main', '.intro', '#run']) o.observe(document.querySelector(s)) }
+addEventListener('resize', () => { dirty = true; size() }); addEventListener('scroll', () => { if (small) dirty = true }, { passive: true }); size(); { const o = new ResizeObserver(measure); for (const s of ['main', '.intro', '#run']) o.observe(document.querySelector(s)) }
 if (!calm) addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = e.clientX / w - .5; my = e.clientY / h - .5 } })
 $('run').querySelector('button').onclick = () => { ran = calm ? 9 : 0 }
 // drag the phone to turn it; it swings back when you let go
@@ -216,7 +216,7 @@ function frame(now) {
   if (document.documentElement.dataset.mood !== MOOD[Math.round(at)]) document.documentElement.dataset.mood = MOOD[Math.round(at)]
   sheen.offset.x = phone.rotation.y * .9 + .35
   const hero = small ? 1 - clamp(at) : 1, end = small ? clamp(at - 6) : 0
-  if (small) { cam.position.set(0, .2, lerp(28, 26, hero)); cam.setViewOffset(w, h, -.03 * w * hero, lerp(lerp(.13, -.25, end), -Math.max(.47, (below + 14) / h - .2), hero) /* first screen: right under the text, however long it is */ * h, w, h) } else { const first = 1 - ease(clamp(at)), far = Math.max(1, 2 / cam.aspect) // on the first screen the phone must fit between the two columns
+  if (small) { cam.position.set(0, .2, lerp(28, 26, hero)); cam.setViewOffset(w, h, -.03 * w * hero, lerp(lerp(.13, -Math.max(.25, (closing - scrollY + 14) / h - .2) /* last screen: under the buttons */, end), -Math.max(.47, (below + 14) / h - .2), hero) /* first screen: right under the text, however long it is */ * h, w, h) } else { const first = 1 - ease(clamp(at)), far = Math.max(1, 2 / cam.aspect) // on the first screen the phone must fit between the two columns
     cam.position.set(0, .2, lerp(21 * Math.max(1, 1.5 / cam.aspect), 18.2 * far, first)); cam.setViewOffset(w, h, lerp(-.235, -.062, first) * w, lerp(-.005, -.2 + .5 * (1 - 1 / far), first) * h, w, h) }
   cam.lookAt(0, 0, 0); ground.position.set(phone.position.x * .6, -3.75, 0); ground.scale.set(lerp(5.5, 10, open), 4.2, 1); ground.material.opacity = lerp(1, .4, clamp(-phone.position.y / 10))
   renderer.render(scene, cam)
