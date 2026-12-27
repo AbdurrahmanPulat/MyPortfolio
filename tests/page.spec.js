@@ -124,6 +124,22 @@ test('on a phone the closing words and buttons stay clear of the phone', async (
   }
 })
 
+// Coming back from LinkedIn, a browser can hand the first frame a time earlier than the last one it saw.
+test('a frame that arrives with an earlier time does not stop the scene', async ({ page }) => {
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.addInitScript(() => { const raf = window.requestAnimationFrame.bind(window); window.__back = 0; window.requestAnimationFrame = (f) => raf((t) => f(t - window.__back)) })
+  await page.goto('/?test=light')
+  await page.waitForSelector('html[data-ready]')
+  await page.evaluate(async () => { scrollTo(0, document.documentElement.scrollHeight); await new Promise((r) => setTimeout(r, 1500)); window.__back = 10000; await new Promise((r) => setTimeout(r, 1500)) })
+  expect(errors).toEqual([])
+})
+
+// The phone opens and sways on this clock. Nothing else notices when it stands still.
+test('the clock behind the opening keeps running', async ({ page, scene }) => {
+  await expect.poll(() => page.evaluate(() => window.__scene.clock())).toBeGreaterThan(2.35)
+})
+
 test.describe('reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
   test('the scene changes without travelling', async ({ page, scene }) => {

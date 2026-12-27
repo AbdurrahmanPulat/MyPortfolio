@@ -191,7 +191,8 @@ for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => { 
 // 0 to 7: a whole number at each stop, in between while one part of the page hands over to the next
 const want = () => { const span = h * (small ? .3 : .5), y = scrollY + h * (small ? .85 : .55); let v = 0; for (let i = 1; i < tops.length; i++) v += clamp((y - tops[i]) / span + .5); return v }
 function frame(now) {
-  const gap = now - last, dt = Math.min(.1, gap / 1000); last = now; clock += dt; px += (mx - px) * .05; py += (my - py) * .05
+  // a frame can carry an older time, after "back" for one: time never runs backwards
+  const gap = now - last, dt = Math.max(0, Math.min(.1, gap / 1000)); last = now; clock += dt; px += (mx - px) * .05; py += (my - py) * .05
   const resting = step > 0 && ran > 3.6 && held === null && Math.abs(spin) < .004 && at === want() && Math.abs(mx - px) + Math.abs(my - py) < .02 && !(at > 1.4 && at < 2.6 && done < 40)
   still = resting ? still + 1 : 0
   if (still > 3 && sharp && !dirty) { frames = slow = 0; since = now; return }
@@ -231,5 +232,5 @@ document.documentElement.dataset.ready = '1'
 if (TEST) window.__scene = {
   // where the phone really is on the screen, in pixels
   phone() { const v = phone.position.clone(), r = { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 }; scene.updateMatrixWorld(true); cam.updateMatrixWorld(true)
-    for (const g of L) g.traverse((m) => { const p = m.geometry?.attributes.position; if (p && g.visible && m.visible) for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).project(cam); const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h; r.left = Math.min(r.left, x); r.right = Math.max(r.right, x); r.top = Math.min(r.top, y); r.bottom = Math.max(r.bottom, y) } }); return r }, settle: () => { at = want(); clock = ran = 9; dots = 40 }, at: () => at, fault: () => alertM.opacity, info: () => renderer.info.render }
+    for (const g of L) g.traverse((m) => { const p = m.geometry?.attributes.position; if (p && g.visible && m.visible) for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).project(cam); const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h; r.left = Math.min(r.left, x); r.right = Math.max(r.right, x); r.top = Math.min(r.top, y); r.bottom = Math.max(r.bottom, y) } }); return r }, settle: () => { at = want(); clock = ran = 9; dots = 40 }, at: () => at, clock: () => clock, fault: () => alertM.opacity, info: () => renderer.info.render }
 }
